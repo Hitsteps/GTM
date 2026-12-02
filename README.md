@@ -5,7 +5,7 @@ This repository package contains the Hitsteps Analytics tag template for Google 
 The template accepts the full Hitsteps API code, removes the final 5 authentication characters, and loads the existing Hitsteps tracking script from:
 
 ```text
-https://edgecdnplus.com/code?code=YOUR_PUBLIC_SITE_CODE
+https://hitsteps.dev/code?code=YOUR_PUBLIC_SITE_CODE
 ```
 
 ## Usage
@@ -21,18 +21,20 @@ Only the first 32 hexadecimal characters are sent to the website as the public s
 
 ## Community Template Gallery Submission
 
-This repository is structured for Google Tag Manager's Community Template Gallery. Google expects these files at the repository root:
+The standalone public GitHub repository for this template is:
+
+```text
+https://github.com/Hitsteps/GTM
+```
+
+Google expects these files at the repository root:
 
 - `template.tpl`
 - `metadata.yaml`
 - `LICENSE`
 - `README.md`
 
-The initial version SHA is already set in `metadata.yaml`. To submit the template, open the Google Tag Manager Community Template Gallery, choose Submit Template, and provide this repository URL:
-
-```text
-https://github.com/Hitsteps/GTM
-```
+Published template version SHAs are recorded in `metadata.yaml`. To submit it, open the Google Tag Manager Community Template Gallery, choose Submit Template, and provide the GitHub repository URL above.
 
 ## License
 
