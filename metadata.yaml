@@ -15,5 +15,7 @@
 homepage: "https://www.hitsteps.com"
 documentation: "https://www.hitsteps.com/plugin/?type=googletagmanager"
 versions:
+  - sha: e14a2bedff2847957b5e568c9adfff306cc8bf67
+    changeNotes: Loads the public tracking script from hitsteps.dev while continuing to allow edgecdnplus.com.
   - sha: 77fe2738d95a911ea5af8ecafe64007349e278ce
     changeNotes: Lists session recording in the description. Uses the Hitsteps API code and omits the private authentication suffix before loading the public tracking script.
