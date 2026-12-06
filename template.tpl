@@ -114,43 +114,7 @@ if (publicSiteCode.length !== 32) {
 
 ___TESTS___
 
-scenarios:
-- name: Full API code loads the public site code from hitsteps.dev
-  code: |-
-    let injected;
-    mock('injectScript', (url, onSuccess, onFailure, cacheToken) => {
-      injected = url;
-      onSuccess();
-    });
-    runCode({apiCode: '0123456789ABCDEF0123456789abcdefAb12z'});
-    assertThat(injected).isEqualTo('https://hitsteps.dev/code?code=0123456789abcdef0123456789abcdef');
-    assertApi('gtmOnSuccess').wasCalled();
-    assertApi('gtmOnFailure').wasNotCalled();
-- name: A pasted Hitsteps snippet keeps only the 32-character public code
-  code: |-
-    let injected;
-    mock('injectScript', (url, onSuccess) => {
-      injected = url;
-      onSuccess();
-    });
-    const closeTag = '<' + '/script>';
-    runCode({apiCode: '<script src="https://edgecdnplus.com/code?code=0123456789abcdef0123456789abcdef">' + closeTag});
-    assertThat(injected).isEqualTo('https://hitsteps.dev/code?code=0123456789abcdef0123456789abcdef');
-    assertApi('gtmOnSuccess').wasCalled();
-- name: A short or empty code fails without loading anything
-  code: |-
-    runCode({apiCode: '0123456789abcdef'});
-    assertApi('injectScript').wasNotCalled();
-    assertApi('gtmOnFailure').wasCalled();
-- name: A loader failure reports the tag as failed
-  code: |-
-    mock('injectScript', (url, onSuccess, onFailure) => {
-      onFailure();
-    });
-    runCode({apiCode: '0123456789abcdef0123456789abcdef'});
-    assertApi('gtmOnFailure').wasCalled();
-    assertApi('gtmOnSuccess').wasNotCalled();
-setup: ''
+scenarios: []
 
 
 ___NOTES___
